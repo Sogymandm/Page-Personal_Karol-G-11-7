@@ -1,0 +1,365 @@
+/* ---------------------------------------
+   Variables y configuración base
+   Paleta pastel (acento) + ajustes
+----------------------------------------*/
+:root{
+  --rosa: #f7c4cc;
+  --azul: #bfe5ff;
+  --amarillo: #fff3b0;
+  --white: #ffffff;
+  --page-bg: #fbfbfd;                   /* sutil fondo de página */
+  --texto: #22282d;
+  --muted: #6f7780;
+  --glass: rgba(255,255,255,0.78);
+  --shadow-lg: 0 10px 30px rgba(16,20,30,0.08);
+  --shadow-sm: 0 4px 14px rgba(16,20,30,0.06);
+  --radius-lg: 14px;
+  --ease: cubic-bezier(.16,.84,.26,1);
+
+  /* header height usado para evitar saltos al navegar a anclas */
+  --header-height: 64px;
+  --header-height-mobile: 54px;
+}
+
+/* ----------------------
+   Reset / base
+-----------------------*/
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{
+  user-select: none;
+  font-family: "Momo Trust Sans", sans-serif;
+  background: var(--page-bg);
+  color:var(--texto);
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+  line-height:1.6;
+  -webkit-text-size-adjust:100%;
+  -ms-text-size-adjust:100%;
+}
+
+/* Reservar espacio para el header fijo para evitar que el contenido quede oculto */
+body{ padding-top: var(--header-height); }
+
+/* Container */
+.container{ width:92%; max-width:1100px; margin:0 auto; padding-left:12px; padding-right:12px; }
+
+/* ----------------------
+   Header (compacto, discreto)
+-----------------------*/
+.site-header{
+  /* Mantener el header siempre visible: usar fixed en lugar de sticky */
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index:1000;
+  background: var(--glass);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid rgba(20,20,20,0.04);
+  box-shadow: var(--shadow-sm);
+  padding: 8px 0; /* compacto */
+  transition: padding .28s var(--ease), background .28s var(--ease);
+}
+
+/* header inner row */
+.header-inner{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+}
+
+/* brand: tamaño discreto */
+.brand{
+  font-weight:800;
+  font-size:1.05rem;
+  letter-spacing:-0.01em;
+  color:var(--texto);
+}
+
+/* Desktop Nav */
+.header-nav{
+  display:flex;
+  gap:10px;
+  align-items:center;
+}
+.nav-link{
+  text-decoration:none;
+  color:var(--muted);
+  font-weight:700;
+  padding:8px 12px;
+  border-radius:10px;
+  transition: transform .28s var(--ease), background .28s var(--ease), color .28s var(--ease), box-shadow .28s var(--ease);
+}
+.nav-link:hover{
+  transform: translateY(-3px);
+  color:var(--texto);
+  background: linear-gradient(90deg, rgba(191,229,255,0.22), rgba(247,196,204,0.18));
+  box-shadow: var(--shadow-sm);
+}
+
+/* ----------------------
+   Hamburger (mobile)
+   (posicionado al extremo derecho)
+-----------------------*/
+.hamburger{
+  display:none; /* activado via media queries */
+  width:42px;
+  height:36px;
+  border:none;
+  background:transparent;
+  cursor:pointer;
+  position:relative;
+  z-index:120;
+}
+
+/* lines: centradas en el botón */
+.hamburger .line{
+  position:absolute;
+  left:50%;
+  width:22px;
+  height:2.6px;
+  background:var(--texto);
+  border-radius:2px;
+  transform:translateX(-50%);
+  transition: transform .38s var(--ease), opacity .25s var(--ease);
+}
+.hamburger .line1{ top:9px; }
+.hamburger .line2{ top:17px; }
+.hamburger .line3{ top:25px; }
+
+/* abierto -> X */
+.hamburger.open .line1{ transform: translate(-50%, 7px) rotate(45deg); }
+.hamburger.open .line2{ opacity:0; transform: translateX(-50%) scale(0.2); }
+.hamburger.open .line3{ transform: translate(-50%, -7px) rotate(-45deg); }
+
+/* ----------------------
+   Mobile menu (mejorado)
+   - oculto por max-height (animación suave)
+-----------------------*/
+.mobile-menu{
+  position:absolute;
+  top: calc(var(--header-height) + 2px);
+  left:0;
+  width:100%;
+  background: linear-gradient(180deg, rgba(255,255,255,0.98), rgba(255,255,255,0.95));
+  box-shadow: var(--shadow-sm);
+  border-bottom-left-radius: 12px;
+  border-bottom-right-radius: 12px;
+  overflow:hidden;
+  max-height:0;
+  opacity:0;
+  transition: max-height .45s var(--ease), opacity .35s var(--ease), transform .35s var(--ease);
+  transform-origin: top;
+}
+.mobile-menu.open{
+  max-height: 340px; /* suficiente para 4-6 links */
+  opacity:1;
+  transform: translateY(0);
+}
+
+/* mobile links */
+.mobile-menu a{
+  display:block;
+  padding:12px 18px;
+  color:var(--texto);
+  text-decoration:none;
+  font-weight:700;
+  border-bottom: 1px solid rgba(20,20,20,0.03);
+  transition: background .22s var(--ease), transform .22s var(--ease);
+}
+.mobile-menu a:hover{ background: rgba(191,229,255,0.12); transform: translateX(6px); }
+
+/* ----------------------
+   Sections: ahora blancas y profesionales
+-----------------------*/
+.section{
+  padding: 44px 0;
+  text-align:center;
+  background: var(--white);            /* blanco consistente */
+  border-radius: 12px;
+  margin: 18px 0;
+  box-shadow: var(--shadow-sm);
+  transition: transform .28s var(--ease), box-shadow .28s var(--ease);
+  overflow: visible;
+  scroll-margin-top: calc(var(--header-height) + 12px); /* evita salto al anclar */
+}
+
+/* cuando la vista es móvil, ajusta offset */
+@media (max-width:880px){
+  .section{ scroll-margin-top: calc(var(--header-height-mobile) + 10px); }
+}
+
+/* Título con pequeño acento pastel */
+.section-title{
+  font-size:1.5rem;
+  font-weight:700;
+  margin-bottom:10px;
+  color:var(--texto);
+  position:relative;
+}
+.section-title::after{
+  content: "";
+  display:block;
+  width:60px;
+  height:4px;
+  border-radius:4px;
+  margin:10px auto 0;
+  background: linear-gradient(90deg, var(--azul), var(--rosa), var(--amarillo));
+  opacity:0.95;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.04);
+}
+
+/* lead */
+.lead{ max-width:820px; margin: 0.6rem auto 1.2rem; color:var(--muted) }
+
+/* grid for intro */
+.hero-img{
+  width:100%;
+  max-width:420px;
+  border-radius:12px;
+  box-shadow: var(--shadow-lg);
+  margin-top:18px;
+  transition: transform .35s var(--ease);
+}
+.hero-img:hover{ transform: translateY(-6px) }
+
+/* video */
+.video-container{
+  display:flex;
+  justify-content:center;
+  margin-top:12px;
+  /* limit how wide the video can grow so it doesn't dominate the page */
+  max-width:760px;
+  margin-left:auto;
+  margin-right:auto;
+  padding: 0 12px;
+}
+video{
+  width:100%;
+  max-width:720px; /* comfortable desktop width */
+  aspect-ratio: 16/9; /* keep proportional height */
+  height: auto;
+  border-radius:10px;
+  box-shadow: var(--shadow-lg);
+  transition: transform .30s var(--ease);
+  display:block;
+}
+video:hover{ transform: translateY(-6px) }
+
+/* Smaller devices: allow video to use full width but keep aspect ratio */
+@media (max-width: 480px) {
+  .video-container{ max-width:100%; padding: 0 10px }
+  video{ max-width:100%; aspect-ratio:16/9 }
+}
+
+/* FAQ grid: show all answers */
+.faq-grid{
+  display:grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap:18px;
+  margin-top:20px;
+  /* make grid cells align and stretch so items in the same row have equal height */
+  align-items: stretch;
+  grid-auto-rows: 1fr;
+}
+.faq-item{
+  background: linear-gradient(180deg, rgba(255,255,255,0.98), rgba(250,250,252,0.98));
+  border-radius:10px;
+  padding:18px;
+  text-align:left;
+  box-shadow: var(--shadow-sm);
+  transition: transform .30s var(--ease), box-shadow .30s var(--ease);
+  transform: translateY(0) rotate(0deg);
+  /* ensure the card fills the grid cell and can layout its content vertically */
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+.faq-item:hover{
+  transform: translateY(-6px) rotate(var(--faq-rot, -2deg));
+  box-shadow: var(--shadow-lg);
+}
+.faq-item h3{ margin-bottom:8px; font-size:1rem }
+
+/* Images */
+.images-grid{
+  display:grid;
+  /* Desktop layout: map large at left, small thumbnails to the right */
+  grid-template-columns: 1.6fr 1fr 1fr;
+  grid-auto-rows: minmax(120px, 1fr);
+  gap:28px;
+  margin-top:18px;
+}
+.images-grid img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  border-radius:10px;
+  box-shadow: var(--shadow-sm);
+  display:block;
+}
+
+/* Make the figure with class .map span two rows to appear larger on desktop */
+.images-grid figure.map{
+  grid-row: span 2;
+  display:block;
+}
+.images-grid figure.map img{ border-radius:12px }
+
+/* ----------------------
+   Footer (discreto)
+-----------------------*/
+.site-footer{
+  padding:18px 0;
+  text-align:center;
+  color:var(--muted);
+  border-top:1px solid rgba(20,20,20,0.03);
+  background: linear-gradient(180deg, rgba(255,255,255,0.9), rgba(255,255,255,0.95));
+}
+
+/* ----------------------
+   Reveal animations (suavizado)
+   - menos distancia, duración más natural
+-----------------------*/
+.reveal{
+  opacity:0;
+  transform: translateY(10px);
+  transition: transform .65s var(--ease), opacity .65s var(--ease);
+  will-change: transform, opacity;
+}
+.reveal.active{
+  opacity:1;
+  transform: translateY(0);
+}
+
+/* Stagger helper (usado por JS) */
+.reveal{ transition-delay: calc(var(--stagger-index, 0) * 70ms); }
+
+/* ----------------------
+   Responsive tweaks
+-----------------------*/
+@media (max-width: 880px){
+  .header-nav{ display:none; }
+  .hamburger{ display:block; }
+  .brand{ font-size:1rem; }
+  .site-header{ padding: 6px 0; }
+  .hero-img{ max-width:320px; }
+  .faq-grid{ gap:12px; }
+  .section{ padding: 28px 0; margin: 14px 0; }
+  /* On small screens make images single column and reset map span */
+  .images-grid{ grid-template-columns: 1fr; grid-auto-rows: auto }
+  .images-grid figure.map{ grid-row: auto; grid-column: auto }
+  /* images should size naturally on mobile (prevent forced height) */
+  .images-grid img{ height: auto }
+  /* Reducir el padding-top en pantallas pequeñas para ajustar al header más compacto */
+  body{ padding-top: var(--header-height-mobile); }
+}
+
+/* Minor accessibility & focus states */
+a:focus, button:focus {
+  outline: 3px solid rgba(66,153,225,0.18);
+  outline-offset: 3px;
+  border-radius:6px;
+}
